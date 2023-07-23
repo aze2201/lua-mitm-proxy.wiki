@@ -22,7 +22,7 @@ Stay tuned for updates and further developments as we optimize performance and s
 ## How it works
 The Man-in-the-Middle (MitM) Proxy is designed to intercept HTTPS traffic and facilitate investigation for security analysis and debugging purposes. When a user's browser resolves a domain to the host where the MitM Proxy is located, the proxy generates a new certificate pair for that host and forwards the request to the original destination. To find the requested original host, the proxy leverages Google Public DNS servers.
 
-![Sequence diagram](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/sequence-diagram.png)
+![Sequence diagram](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/mitm-flow.png)
 
 ## How to install
 
@@ -45,5 +45,5 @@ Currently all LUA rules are under `nginx.conf` file. Depending on the complexity
 ### openssl
  - Currently LUA script rely on os.execute() method to generate certificate. Unfortunatelly, because of limited time, I could not find better solution to sign certificates with rootCA yet. Stay tuned for updates.
 
-## Support
+## Support me
 [buymeacoffee](https://bmc.link/2kfAp0elyz)
