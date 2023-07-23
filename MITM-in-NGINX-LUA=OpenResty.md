@@ -1,6 +1,9 @@
 # MITM proxy in OpenResty project
 This OpenResty-based MITM Proxy allows cybersecurity teams to investigate HTTPS traffic for security analysis and debugging purposes. It provides a platform to intercept and inspect encrypted HTTPS communication, aiding in the identification of potential security threats or vulnerabilities.
 
+## Repository link
+[Source code](https://github.com/aze2201/lua-mitm-proxy)
+
 ## Project Goals
 
 Intercept and inspect HTTPS traffic without terminating SSL/TLS connections.
