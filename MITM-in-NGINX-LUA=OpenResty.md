@@ -24,6 +24,18 @@ The Man-in-the-Middle (MitM) Proxy is designed to intercept HTTPS traffic and fa
 
 ![Sequence diagram](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/mitm-flow.png)
 
+## Lua library
+- ngx.ssl (native)
+- lua-resty-http
+- luajit-brotli
+- lua-zlib
+- lua-cjson
+
+
+## Content-Encoding
+- br
+- gz
+
 ## How to install
 
 ```
@@ -34,8 +46,15 @@ $ # you can tag image to latest
 $ make tag
 ```
 
+### Start app
+```docker-compose --env-file variables.env up```
+
 ## Foler structure
 Currently all LUA rules are under `nginx.conf` file. Depending on the complexity that arises in the future, I will separate them.
+
+## Example 
+response saved on `/tmp/response.txt`
+![Example](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/intercept_response.png)
 
 
 ## Limitation
