@@ -65,7 +65,7 @@ response saved on `/tmp/response.txt`
 ### Websocket
 - Currently not supported, but we're working on it. Based on community interest,I will improve and add this feature. Stay tuned for updates.
 ### openssl
- - Currently LUA script rely on os.execute() method to generate certificate. Unfortunatelly, because of limited time, I could not find better solution to sign certificates with rootCA yet. Stay tuned for updates.
+ - Currently LUA script rely on `os.execute()` method to generate certificate. Unfortunatelly, because of limited time, I could not find better solution to sign certificates with rootCA yet. Stay tuned for updates.
 
 ## Support me
 [buymeacoffee](https://bmc.link/2kfAp0elyz)
