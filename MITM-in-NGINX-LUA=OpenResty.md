@@ -52,7 +52,7 @@ $ make tag
 ### Start app
 ```docker-compose --env-file variables.env up```
 
-## Foler structure
+## Folder structure
 Currently all LUA rules are under `nginx.conf` file. Depending on the complexity that arises in the future, I will separate them.
 
 ## Example 
