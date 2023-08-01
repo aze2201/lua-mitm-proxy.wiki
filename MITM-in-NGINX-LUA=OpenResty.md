@@ -56,8 +56,6 @@ $ make tag
 Currently all LUA rules are under `nginx.conf` file. Depending on the complexity that arises in the future, I will separate them.
 
 ## Example 
-- response saved on `/tmp/response.txt`
-  ![Example](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/intercept_response.png)
 
 - Print content on fly
   Change function content (not name) accoring your needs. File: `nginx/mlib/rule.lua`
