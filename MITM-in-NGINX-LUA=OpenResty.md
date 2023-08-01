@@ -56,8 +56,45 @@ $ make tag
 Currently all LUA rules are under `nginx.conf` file. Depending on the complexity that arises in the future, I will separate them.
 
 ## Example 
-response saved on `/tmp/response.txt`
-![Example](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/intercept_response.png)
+- response saved on `/tmp/response.txt`
+  ![Example](https://github.com/aze2201/lua-mitm-proxy/blob/main/assetes/intercept_response.png)
+
+- Print content on fly
+  Change function content (not name) accoring your needs. File: `nginx/mlib/rule.lua`
+```
+function on_fly (url, body, header)
+            local stream_body = 'no content'
+            -- library for decompress body
+            local zlib = require "zlib"
+            local brotlidec = require "brotli.decoder"
+            -- if no header define something to avoid nil value
+            if header then
+                print (header)
+            else
+                header='xxx'
+            end
+            -- need to decompress if no Content-Encoding specified
+            if string.find(body, "DOCTYPE") then
+                if string.find(header, "gzip") then                   
+                    local stream = zlib.inflate()
+                    local stream_body = stream(body)
+                elseif string.find(header, "br") then
+                    local decoder = brotlidec:new()
+                    local stream_body, err = decoder:decompress(body)
+                else
+                        stream_body = body
+                end
+            end
+            -- else
+            --    print ('no header provided for this URL ',url)
+            -- end
+
+            -- here you can add any operation. Like printing, mailing etc.
+            print(stream_body)
+
+end
+```
+
 
 
 ## Limitation
@@ -65,7 +102,7 @@ response saved on `/tmp/response.txt`
 ### Websocket
 - Currently not supported, but we're working on it. Based on community interest,I will improve and add this feature. Stay tuned for updates.
 ### openssl
- - Currently LUA script rely on `os.execute()` method to generate certificate. Unfortunatelly, because of limited time, I could not find better solution to sign certificates using lua library yet. Stay tuned for updates.
+ - Currently LUA script rely on `os.execute()` method to generate certificate. Unfortunatelly, becauCse of limited time, I could not find better solution to sign certificates using lua library yet. Stay tuned for updates.
 
 ## Support me
 [buymeacoffee](https://bmc.link/2kfAp0elyz)
